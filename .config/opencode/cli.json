@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "diffs": {
+    "wrap": "word"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide",
+    "verbosity": "low",
+    "new_location": "launch",
+    "permissions": "prompt",
+    "grouping": "none",
+    "tps": true,
+    "image_preview": false
+  },
+  "animations": true,
+  "attention": {
+    "notifications": true,
+    "sound": true,
+    "volume": 0.4
+  },
+  "highlights": true,
+  "terminal": {
+    "copy": "select",
+    "title": true
+  },
+  "tabs": {
+    "layout": "horizontal",
+    "mode": "off",
+    "indicators": "status"
+  },
+  "theme": {
+    "mode": "system",
+    "name": "system"
+  },
+  "prompt": {
+    "image_preview": false
+  },
+  "debug": {
+    "devtools": false
+  },
+  "experimental": {
+    "new-designs": false,
+    "client-mcp": false
+  }
+}

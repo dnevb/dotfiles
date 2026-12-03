@@ -1,0 +1,32 @@
+set hidden true
+
+# --- toggle dotfiles with `.` ----------------------------------------------
+map . set hidden!
+
+# --- syntax-highlighted previews -------------------------------------------
+set previewer ~/.config/lf/previewer
+
+# --- git status per file in the info column --------------------------------
+set info custom
+
+cmd on-load &{{
+    cd "$(dirname "$1")" || exit 1
+    [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" = true ] || exit 0
+
+    cmds=""
+    for file in "$@"; do
+        case "$file" in */.git|*/.git/*) continue;; esac
+        status=$(git status --porcelain -- "$file" 2>/dev/null | cut -c1-2 | head -n1)
+        cmds="${cmds}addcustominfo \"${file}\" \"${status}\"; "
+    done
+    [ -n "$cmds" ] && lf -remote "send $id :$cmds"
+}}
+
+# --- open: text in $EDITOR, everything else in the system opener -----------
+cmd open ${{
+    if [ ! -s "$f" ] || [ "$(file -Lb --mime-encoding -- "$f" 2>/dev/null)" != binary ]; then
+        $EDITOR "$f"
+    else
+        $OPENER "$f" >/dev/null 2>&1 &
+    fi
+}}

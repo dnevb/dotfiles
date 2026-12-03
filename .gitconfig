@@ -5,3 +5,7 @@
 	defaultBranch = main
 [pull]
 	rebase = true
+[diff]
+    external = difft
+[core]
+	excludesfile = /Users/daniel/.gitignore

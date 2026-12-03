@@ -1,3 +1,11 @@
-[language-server.typescript-language-server]
-command = "tsgo"
+[language-server.tsgo]
+command = "tsc"
 args = ["--lsp", "--stdio"]
+
+[[language]]
+name = "typescript"
+language-servers = ["tsgo"]
+
+[[language]]
+name = "tsx"
+language-servers = ["tsgo"]

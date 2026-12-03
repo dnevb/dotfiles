@@ -1,0 +1,18 @@
+#!/bin/sh
+# lf previewer: syntax-highlight text files with bat.
+# args: FILE WIDTH HEIGHT X Y MODE
+file=$1
+w=$2
+h=$3
+
+# bat prints a "Binary content from file ..." warning (on both stdout and
+# stderr) for non-text files, which ends up in the preview pane. Detect those
+# up front and show a short description instead.
+if [ -s "$file" ] && [ "$(file -Lb --mime-encoding -- "$file" 2>/dev/null)" = binary ]; then
+    file -Lb -- "$file" 2>/dev/null || printf 'binary\n'
+    exit 0
+fi
+
+bat --style=plain --color=always --paging=never \
+    --terminal-width="$w" --line-range="1:$h" -- "$file" 2>/dev/null \
+    || head -n "$h" -- "$file"
